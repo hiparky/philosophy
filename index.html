@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>서양철학사 연대기 카드 아카이브</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="title-group">
+        <p class="eyebrow">HISTORY OF WESTERN PHILOSOPHY</p>
+        <h1>서양철학사 철학자 연대기 카드</h1>
+        <p class="subtitle">기원전 6세기 밀레토스 학파부터 현대 철학까지, 연대순으로 정리한 사상가 아카이브</p>
+      </div>
+      <div class="header-stats">
+        <div class="stat-box">
+          <span class="stat-value" id="total-count">0</span>
+          <span class="stat-label">전체 철학자</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-value" id="visible-count">0</span>
+          <span class="stat-label">표시 중</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls-bar">
+      <div class="search-wrap">
+        <input
+          type="search"
+          id="search-input"
+          placeholder="철학자 이름, 사조, 핵심 개념, 저서 검색..."
+          aria-label="철학자 검색"
+        />
+      </div>
+
+      <div class="era-filters" id="era-filters" role="tablist" aria-label="시대별 필터">
+        <button class="era-btn active" data-era="all">전체</button>
+        <button class="era-btn" data-era="ancient">고대 철학</button>
+        <button class="era-btn" data-era="medieval">중세 철학</button>
+        <button class="era-btn" data-era="renaissance-early-modern">르네상스·근대 초기</button>
+        <button class="era-btn" data-era="enlightenment">계몽주의·18세기</button>
+        <button class="era-btn" data-era="nineteenth">19세기 철학</button>
+        <button class="era-btn" data-era="contemporary">20세기·현대 철학</button>
+      </div>
+
+      <div class="action-buttons">
+        <button id="sort-toggle" class="secondary-btn" title="정렬 순서 전환">
+          정렬: <span id="sort-label">오래된 순 (연대순)</span>
+        </button>
+        <button id="print-btn" class="primary-btn" title="인쇄 또는 PDF 저장">
+          인쇄 / PDF 저장
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div id="timeline-jump" class="timeline-jump" aria-label="시대 바로가기"></div>
+    <section id="cards-container" class="cards-grid" aria-live="polite"></section>
+    <div id="empty-state" class="empty-state hidden">
+      <p>검색 조건에 일치하는 철학자가 없습니다.</p>
+      <button id="reset-filters-btn" class="secondary-btn">필터 초기화</button>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>서양철학사 연대기 카드 아카이브 · 인쇄 시 페이지 수 제한 없이 카드 단위로 자동 분할됩니다.</p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

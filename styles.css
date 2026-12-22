@@ -13,18 +13,18 @@
   --card-back-muted: #cbd5e1;
   --card-back-accent: #e2c07d;
 
-  --era-ancient: #7c4a1e;
-  --era-ancient-bg: #f4e8d6;
-  --era-medieval: #3f3d6b;
-  --era-medieval-bg: #e6e5f2;
-  --era-early-modern: #1f5146;
-  --era-early-modern-bg: #dfece8;
-  --era-enlightenment: #24476b;
-  --era-enlightenment-bg: #e1eaf2;
-  --era-nineteenth: #6e2e3a;
-  --era-nineteenth-bg: #f2e3e6;
-  --era-contemporary: #3f3f46;
-  --era-contemporary-bg: #e9e8e4;
+  --era-ancient: #b45309;
+  --era-ancient-bg: #fef3c7;
+  --era-medieval: #6d28d9;
+  --era-medieval-bg: #ede9fe;
+  --era-early-modern: #15803d;
+  --era-early-modern-bg: #dcfce7;
+  --era-enlightenment: #15803d;
+  --era-enlightenment-bg: #dcfce7;
+  --era-nineteenth: #15803d;
+  --era-nineteenth-bg: #dcfce7;
+  --era-contemporary: #1d4ed8;
+  --era-contemporary-bg: #dbeafe;
 
   --shadow-sm: 0 2px 8px rgba(28, 25, 23, 0.045), 0 1px 2px rgba(28, 25, 23, 0.04);
   --shadow-md: 0 10px 26px rgba(28, 25, 23, 0.09);
@@ -202,8 +202,8 @@ body {
 
 .cards-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 1.4rem;
 }
 
 .era-divider {
@@ -238,6 +238,30 @@ body {
   break-inside: avoid;
   page-break-inside: avoid;
   outline: none;
+  --era-color: var(--accent);
+  --era-back-accent: var(--card-back-accent);
+}
+
+.philosopher-card[data-era="ancient"] {
+  --era-color: #b45309;
+  --era-back-accent: #fbbf24;
+}
+
+.philosopher-card[data-era="medieval"] {
+  --era-color: #6d28d9;
+  --era-back-accent: #c4b5fd;
+}
+
+.philosopher-card[data-era="renaissance-early-modern"],
+.philosopher-card[data-era="enlightenment"],
+.philosopher-card[data-era="nineteenth"] {
+  --era-color: #15803d;
+  --era-back-accent: #6ee7b7;
+}
+
+.philosopher-card[data-era="contemporary"] {
+  --era-color: #1d4ed8;
+  --era-back-accent: #93c5fd;
 }
 
 .card-inner {
@@ -257,12 +281,13 @@ body {
   backface-visibility: hidden;
   background: var(--surface);
   border: 1px solid var(--border);
+  border-top: 5px solid var(--era-color);
   border-radius: var(--radius);
-  padding: 1.25rem;
+  padding: 1.5rem;
   box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 0.9rem;
   transition: box-shadow 0.18s ease, border-color 0.18s ease;
 }
 
@@ -284,6 +309,7 @@ body {
   background: var(--card-back-bg);
   color: var(--card-back-text);
   border-color: #334155;
+  border-top: 5px solid var(--era-color);
 }
 
 .card-back .card-order {
@@ -294,33 +320,34 @@ body {
   display: flex;
   align-items: baseline;
   flex-wrap: wrap;
-  gap: 0.45rem;
-  padding-bottom: 0.55rem;
+  gap: 0.5rem;
+  padding-bottom: 0.65rem;
   border-bottom: 1px dashed rgba(249, 247, 242, 0.18);
 }
 
 .card-back-title strong {
-  font-size: 1.12rem;
+  font-size: 1.32rem;
   font-weight: 800;
   color: var(--card-back-text);
+  line-height: 1.3;
 }
 
 .card-back-en {
-  font-size: 0.8rem;
+  font-size: 0.92rem;
   color: var(--card-back-muted);
 }
 
 .card-back-section {
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
+  gap: 0.45rem;
 }
 
 .back-label {
-  font-size: 0.72rem;
+  font-size: 0.84rem;
   font-weight: 800;
-  letter-spacing: 0.06em;
-  color: var(--card-back-accent);
+  letter-spacing: 0.05em;
+  color: var(--era-back-accent);
 }
 
 .card-back .card-summary {
@@ -332,36 +359,36 @@ body {
 }
 
 .card-back .card-quote {
-  border-left-color: var(--card-back-accent);
+  border-left-color: var(--era-back-accent);
   background: rgba(255, 255, 255, 0.06);
   color: var(--card-back-text);
 }
 
 .flip-hint {
   margin-top: auto;
-  padding-top: 0.5rem;
+  padding-top: 0.65rem;
   border-top: 1px dashed var(--border);
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 0.75rem;
+  font-size: 0.85rem;
   font-weight: 600;
   color: var(--text-muted);
 }
 
 .flip-hint-back {
-  margin-top: 0.25rem;
+  margin-top: 0.35rem;
   border-top-color: rgba(249, 247, 242, 0.18);
   color: var(--card-back-muted);
 }
 
 .flip-icon {
-  font-size: 0.9rem;
-  color: var(--accent);
+  font-size: 1rem;
+  color: var(--era-color);
 }
 
 .card-back .flip-icon {
-  color: var(--card-back-accent);
+  color: var(--era-back-accent);
 }
 
 .card-top {
@@ -372,48 +399,73 @@ body {
 }
 
 .card-order {
-  font-size: 0.76rem;
+  font-size: 0.85rem;
   font-weight: 800;
   color: var(--text-muted);
   letter-spacing: 0.04em;
 }
 
 .era-badge {
-  font-size: 0.73rem;
+  font-size: 0.82rem;
   font-weight: 700;
-  padding: 0.2rem 0.6rem;
+  padding: 0.25rem 0.72rem;
   border-radius: 999px;
 }
 
-.era-ancient { background: var(--era-ancient-bg); color: var(--era-ancient); }
-.era-medieval { background: var(--era-medieval-bg); color: var(--era-medieval); }
-.era-renaissance-early-modern { background: var(--era-early-modern-bg); color: var(--era-early-modern); }
-.era-enlightenment { background: var(--era-enlightenment-bg); color: var(--era-enlightenment); }
-.era-nineteenth { background: var(--era-nineteenth-bg); color: var(--era-nineteenth); }
-.era-contemporary { background: var(--era-contemporary-bg); color: var(--era-contemporary); }
+.era-ancient {
+  background: var(--era-ancient-bg);
+  color: var(--era-ancient);
+  border: 1px solid rgba(180, 83, 9, 0.25);
+}
+.era-medieval {
+  background: var(--era-medieval-bg);
+  color: var(--era-medieval);
+  border: 1px solid rgba(109, 40, 217, 0.22);
+}
+.era-renaissance-early-modern {
+  background: var(--era-early-modern-bg);
+  color: var(--era-early-modern);
+  border: 1px solid rgba(21, 128, 61, 0.22);
+}
+.era-enlightenment {
+  background: var(--era-enlightenment-bg);
+  color: var(--era-enlightenment);
+  border: 1px solid rgba(21, 128, 61, 0.22);
+}
+.era-nineteenth {
+  background: var(--era-nineteenth-bg);
+  color: var(--era-nineteenth);
+  border: 1px solid rgba(21, 128, 61, 0.22);
+}
+.era-contemporary {
+  background: var(--era-contemporary-bg);
+  color: var(--era-contemporary);
+  border: 1px solid rgba(29, 78, 216, 0.22);
+}
 
 .card-header h3 {
   margin: 0;
-  font-size: 1.25rem;
+  font-size: 1.45rem;
   font-weight: 800;
-  line-height: 1.25;
+  line-height: 1.3;
 }
 
 .name-en {
   display: block;
-  font-size: 0.84rem;
+  font-size: 0.95rem;
   font-weight: 500;
   color: var(--text-muted);
-  margin-top: 0.15rem;
+  margin-top: 0.22rem;
 }
 
 .meta-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem 0.85rem;
-  font-size: 0.82rem;
+  gap: 0.45rem 0.95rem;
+  font-size: 0.94rem;
+  line-height: 1.55;
   color: var(--text-muted);
-  padding-bottom: 0.65rem;
+  padding-bottom: 0.8rem;
   border-bottom: 1px dashed var(--border);
 }
 
@@ -425,31 +477,32 @@ body {
 .keywords {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.35rem;
+  gap: 0.42rem;
 }
 
 .keyword-tag {
-  font-size: 0.75rem;
+  font-size: 0.85rem;
   background: var(--surface-muted);
   border: 1px solid var(--border);
   color: var(--text);
-  padding: 0.18rem 0.52rem;
+  padding: 0.24rem 0.62rem;
   border-radius: 6px;
   font-weight: 600;
 }
 
 .card-summary {
   margin: 0;
-  font-size: 0.91rem;
+  font-size: 1.04rem;
   color: var(--text);
-  line-height: 1.62;
+  line-height: 1.75;
 }
 
 .card-works {
-  font-size: 0.82rem;
+  font-size: 0.94rem;
+  line-height: 1.6;
   color: var(--text-muted);
   background: var(--surface-muted);
-  padding: 0.55rem 0.75rem;
+  padding: 0.7rem 0.9rem;
   border-radius: 8px;
 }
 
@@ -459,10 +512,11 @@ body {
 
 .card-quote {
   margin: auto 0 0;
-  padding: 0.6rem 0.8rem;
-  border-left: 3px solid var(--accent);
+  padding: 0.75rem 0.95rem;
+  border-left: 3px solid var(--era-color);
   background: #fdfbf7;
-  font-size: 0.84rem;
+  font-size: 0.96rem;
+  line-height: 1.65;
   font-style: italic;
   color: #44403c;
   border-radius: 0 8px 8px 0;
@@ -520,7 +574,11 @@ body {
   }
   .cards-grid {
     grid-template-columns: 1fr;
-    gap: 1rem;
+    gap: 1.15rem;
+  }
+  .card-face {
+    padding: 1.35rem;
+    gap: 0.85rem;
   }
 }
 

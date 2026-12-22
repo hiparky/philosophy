@@ -28,142 +28,189 @@
 
       <div class="hero-frame hero-map-frame" aria-hidden="true">
         <svg
-          class="hero-map-svg"
+          class="hero-sculpture-svg"
           viewBox="0 0 200 200"
           xmlns="http://www.w3.org/2000/svg"
           role="img"
         >
           <defs>
-            <radialGradient id="parchmentBg" cx="48%" cy="46%" r="65%">
-              <stop offset="0%" stop-color="#fbf5e8" />
-              <stop offset="65%" stop-color="#efe2ca" />
-              <stop offset="100%" stop-color="#dfcba8" />
+            <radialGradient id="sculptureAura" cx="50%" cy="48%" r="48%">
+              <stop offset="0%" stop-color="#e5dccb" stop-opacity="0.72" />
+              <stop offset="68%" stop-color="#ece5d8" stop-opacity="0.32" />
+              <stop offset="100%" stop-color="#f4f1ea" stop-opacity="0" />
             </radialGradient>
-            <linearGradient id="goldLeaf" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#d4a24c" />
-              <stop offset="50%" stop-color="#a87424" />
-              <stop offset="100%" stop-color="#7c5218" />
+            <linearGradient id="marbleLight" x1="15%" y1="10%" x2="85%" y2="90%">
+              <stop offset="0%" stop-color="#fdfcf9" />
+              <stop offset="52%" stop-color="#ebe4d7" />
+              <stop offset="100%" stop-color="#cdc1ae" />
             </linearGradient>
-            <clipPath id="mapInnerClip">
-              <rect x="12" y="12" width="176" height="176" rx="10" />
-            </clipPath>
+            <linearGradient id="marbleShade" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#dfd6c5" />
+              <stop offset="60%" stop-color="#bfb29c" />
+              <stop offset="100%" stop-color="#968772" />
+            </linearGradient>
+            <linearGradient id="pedestalTone" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#c9bca8" />
+              <stop offset="35%" stop-color="#ece5d8" />
+              <stop offset="75%" stop-color="#d5cab7" />
+              <stop offset="100%" stop-color="#a79882" />
+            </linearGradient>
+            <linearGradient id="bronzeAccent" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#b58547" />
+              <stop offset="55%" stop-color="#8b5a2b" />
+              <stop offset="100%" stop-color="#693618" />
+            </linearGradient>
           </defs>
 
-          <!-- Parchment background -->
-          <rect x="0" y="0" width="200" height="200" fill="url(#parchmentBg)" />
+          <!-- Soft atmospheric aura (no box or frame) -->
+          <circle cx="100" cy="96" r="88" fill="url(#sculptureAura)" />
 
-          <!-- Outer & inner antique cartographic border -->
-          <rect x="8" y="8" width="184" height="184" rx="12" fill="none" stroke="#8a683c" stroke-width="1.2" opacity="0.7" />
-          <rect x="12" y="12" width="176" height="176" rx="10" fill="none" stroke="#6d4c2a" stroke-width="0.9" opacity="0.85" />
+          <!-- Subtle classical arch & hairline ring -->
+          <path
+            d="M 38 148 A 74 74 0 1 1 162 148"
+            fill="none"
+            stroke="#b8a890"
+            stroke-width="0.9"
+            stroke-dasharray="2 3.5"
+            opacity="0.7"
+          />
 
-          <!-- Map interior -->
-          <g clip-path="url(#mapInnerClip)">
-            <!-- Rhumb lines radiating from compass center (142, 142) -->
-            <g stroke="#b88b4a" stroke-width="0.45" opacity="0.35">
-              <line x1="142" y1="142" x2="12" y2="12" />
-              <line x1="142" y1="142" x2="100" y2="12" />
-              <line x1="142" y1="142" x2="188" y2="48" />
-              <line x1="142" y1="142" x2="12" y2="92" />
-              <line x1="142" y1="142" x2="12" y2="168" />
-              <line x1="142" y1="142" x2="72" y2="188" />
-              <line x1="142" y1="142" x2="188" y2="142" />
-              <line x1="142" y1="142" x2="142" y2="12" />
-            </g>
+          <!-- Laurel sprigs flanking the bust -->
+          <g fill="url(#bronzeAccent)" opacity="0.82">
+            <!-- Left laurel branch -->
+            <path d="M 60 156 Q 39 136 37 104" fill="none" stroke="#8b5a2b" stroke-width="1.2" stroke-linecap="round" />
+            <ellipse cx="48" cy="144" rx="5.5" ry="2.4" transform="rotate(-38 48 144)" />
+            <ellipse cx="42" cy="133" rx="5.5" ry="2.4" transform="rotate(-24 42 133)" />
+            <ellipse cx="38" cy="121" rx="5.2" ry="2.2" transform="rotate(-10 38 121)" />
+            <ellipse cx="37" cy="109" rx="4.8" ry="2" transform="rotate(6 37 109)" />
+            <ellipse cx="52" cy="136" rx="4.8" ry="2.1" transform="rotate(18 52 136)" />
+            <ellipse cx="47" cy="124" rx="4.8" ry="2.1" transform="rotate(28 47 124)" />
+            <ellipse cx="44" cy="112" rx="4.4" ry="1.9" transform="rotate(36 44 112)" />
 
-            <!-- Latitude & Longitude Graticule -->
-            <g fill="none" stroke="#8d6a3f" stroke-width="0.55" opacity="0.45">
-              <!-- Parallels -->
-              <path d="M 12 44 Q 100 36 188 44" />
-              <path d="M 12 72 Q 100 66 188 72" stroke-dasharray="3 2.5" />
-              <path d="M 12 100 L 188 100" stroke-width="0.7" opacity="0.65" />
-              <path d="M 12 128 Q 100 134 188 128" stroke-dasharray="3 2.5" />
-              <path d="M 12 156 Q 100 164 188 156" />
-              <!-- Meridians -->
-              <path d="M 42 12 Q 24 100 42 188" />
-              <path d="M 71 12 Q 58 100 71 188" />
-              <line x1="100" y1="12" x2="100" y2="188" stroke-width="0.65" />
-              <path d="M 129 12 Q 142 100 129 188" />
-              <path d="M 158 12 Q 176 100 158 188" />
-            </g>
-
-            <!-- Classical World Continents (Sepia & Gold Line Art) -->
-            <g fill="#c89d5c" fill-opacity="0.16" stroke="#6d4b27" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round">
-              <!-- Europe & Mediterranean -->
-              <path d="M 68 58 L 76 50 L 88 47 L 96 52 L 104 49 L 109 56 L 102 64 L 94 65 L 89 72 L 82 70 L 76 76 L 68 72 Z" />
-              <!-- British Isles -->
-              <path d="M 63 51 L 67 48 L 69 54 L 64 56 Z" />
-              <!-- Africa -->
-              <path d="M 69 82 L 83 80 L 96 84 L 106 87 L 114 98 L 110 112 L 102 128 L 94 142 L 86 138 L 82 118 L 74 108 L 65 98 Z" />
-              <!-- Asia & Middle East -->
-              <path d="M 106 52 L 122 44 L 146 42 L 166 50 L 174 62 L 164 74 L 154 84 L 144 96 L 136 90 L 128 98 L 120 88 L 112 82 L 108 70 Z" />
-              <!-- Maritime SE Asia / Islands -->
-              <path d="M 150 104 L 158 102 L 162 108 L 154 111 Z" />
-              <path d="M 164 114 L 174 112 L 176 119 L 166 120 Z" />
-              <!-- Americas (Western Hemisphere) -->
-              <path d="M 24 46 L 38 42 L 48 52 L 46 66 L 38 78 L 32 84 L 26 76 L 22 60 Z" />
-              <path d="M 35 90 L 48 92 L 56 106 L 52 124 L 44 142 L 38 148 L 34 128 L 32 106 Z" />
-            </g>
-
-            <!-- Fine coastal hatching / antique detail -->
-            <g fill="none" stroke="#8a6538" stroke-width="0.6" opacity="0.55">
-              <circle cx="88" cy="70" r="1.4" fill="#8a6538" />
-              <circle cx="96" cy="72" r="1.1" fill="#8a6538" />
-              <path d="M 116 62 Q 128 58 140 64" />
-              <path d="M 80 102 Q 90 98 98 106" />
-            </g>
+            <!-- Right laurel branch -->
+            <path d="M 140 156 Q 161 136 163 104" fill="none" stroke="#8b5a2b" stroke-width="1.2" stroke-linecap="round" />
+            <ellipse cx="152" cy="144" rx="5.5" ry="2.4" transform="rotate(38 152 144)" />
+            <ellipse cx="158" cy="133" rx="5.5" ry="2.4" transform="rotate(24 158 133)" />
+            <ellipse cx="162" cy="121" rx="5.2" ry="2.2" transform="rotate(10 162 121)" />
+            <ellipse cx="163" cy="109" rx="4.8" ry="2" transform="rotate(-6 163 109)" />
+            <ellipse cx="148" cy="136" rx="4.8" ry="2.1" transform="rotate(-18 148 136)" />
+            <ellipse cx="153" cy="124" rx="4.8" ry="2.1" transform="rotate(-28 153 124)" />
+            <ellipse cx="156" cy="112" rx="4.4" ry="1.9" transform="rotate(-36 156 112)" />
           </g>
 
-          <!-- Cartographic degree ticks along inner frame -->
-          <g stroke="#7c5830" stroke-width="0.7" opacity="0.6">
-            <line x1="56" y1="8" x2="56" y2="12" />
-            <line x1="100" y1="8" x2="100" y2="12" />
-            <line x1="144" y1="8" x2="144" y2="12" />
-            <line x1="56" y1="188" x2="56" y2="192" />
-            <line x1="100" y1="188" x2="100" y2="192" />
-            <line x1="144" y1="188" x2="144" y2="192" />
-            <line x1="8" y1="56" x2="12" y2="56" />
-            <line x1="8" y1="100" x2="12" y2="100" />
-            <line x1="8" y1="144" x2="12" y2="144" />
-            <line x1="188" y1="56" x2="192" y2="56" />
-            <line x1="188" y1="100" x2="192" y2="100" />
-            <line x1="188" y1="144" x2="192" y2="144" />
+          <!-- Classical Pedestal Base -->
+          <g>
+            <path d="M 74 166 L 126 166 L 130 174 L 70 174 Z" fill="url(#pedestalTone)" stroke="#8c7d68" stroke-width="0.7" />
+            <rect x="64" y="174" width="72" height="6.5" rx="2" fill="url(#pedestalTone)" stroke="#8c7d68" stroke-width="0.7" />
+            <rect x="78" y="154" width="44" height="12" rx="2" fill="url(#marbleShade)" stroke="#8c7d68" stroke-width="0.65" />
+            <!-- Pedestal highlight -->
+            <line x1="68" y1="175.8" x2="132" y2="175.8" stroke="#faf8f4" stroke-width="0.9" opacity="0.7" />
           </g>
 
-          <!-- Ornate Compass Rose (Lower Right) -->
-          <g transform="translate(144, 144)">
-            <circle cx="0" cy="0" r="24" fill="#f6ebd6" fill-opacity="0.88" stroke="#8d6534" stroke-width="0.9" />
-            <circle cx="0" cy="0" r="20.5" fill="none" stroke="#b8883b" stroke-width="0.6" stroke-dasharray="1.5 1.8" />
-            <circle cx="0" cy="0" r="14" fill="none" stroke="#8d6534" stroke-width="0.55" opacity="0.7" />
-
-            <!-- Secondary 45° points -->
-            <polygon points="0,-16 3,-3 0,0 -3,-3" transform="rotate(45)" fill="#c99b49" stroke="#6c4923" stroke-width="0.5" />
-            <polygon points="0,-16 3,-3 0,0 -3,-3" transform="rotate(135)" fill="#c99b49" stroke="#6c4923" stroke-width="0.5" />
-            <polygon points="0,-16 3,-3 0,0 -3,-3" transform="rotate(225)" fill="#c99b49" stroke="#6c4923" stroke-width="0.5" />
-            <polygon points="0,-16 3,-3 0,0 -3,-3" transform="rotate(315)" fill="#c99b49" stroke="#6c4923" stroke-width="0.5" />
-
-            <!-- Primary cardinal points (North highlighted) -->
-            <!-- North -->
-            <polygon points="0,-22 4.2,-4.2 0,0" fill="url(#goldLeaf)" stroke="#5b3b18" stroke-width="0.5" />
-            <polygon points="0,-22 -4.2,-4.2 0,0" fill="#7c2d12" stroke="#5b3b18" stroke-width="0.5" />
-            <!-- East -->
-            <polygon points="22,0 4.2,4.2 0,0" fill="#b8883b" stroke="#5b3b18" stroke-width="0.5" />
-            <polygon points="22,0 4.2,-4.2 0,0" fill="#f3e2be" stroke="#5b3b18" stroke-width="0.5" />
-            <!-- South -->
-            <polygon points="0,22 -4.2,4.2 0,0" fill="#b8883b" stroke="#5b3b18" stroke-width="0.5" />
-            <polygon points="0,22 4.2,4.2 0,0" fill="#f3e2be" stroke="#5b3b18" stroke-width="0.5" />
-            <!-- West -->
-            <polygon points="-22,0 -4.2,-4.2 0,0" fill="#b8883b" stroke="#5b3b18" stroke-width="0.5" />
-            <polygon points="-22,0 -4.2,4.2 0,0" fill="#f3e2be" stroke="#5b3b18" stroke-width="0.5" />
-
-            <!-- Center jewel -->
-            <circle cx="0" cy="0" r="2.6" fill="#d4a24c" stroke="#5b3b18" stroke-width="0.7" />
-
-            <!-- Cardinal initials -->
-            <text x="0" y="-25.5" text-anchor="middle" font-family="Georgia, serif" font-size="6.5" font-weight="bold" fill="#7c2d12">N</text>
-            <text x="27.5" y="2.2" text-anchor="middle" font-family="Georgia, serif" font-size="5.5" font-weight="bold" fill="#6c4923">E</text>
-            <text x="0" y="30" text-anchor="middle" font-family="Georgia, serif" font-size="5.5" font-weight="bold" fill="#6c4923">S</text>
-            <text x="-27.5" y="2.2" text-anchor="middle" font-family="Georgia, serif" font-size="5.5" font-weight="bold" fill="#6c4923">W</text>
+          <!-- Draped Bust Shoulders (Himation / Toga) -->
+          <g>
+            <path
+              d="M 55 154 C 54 134, 66 121, 84 117 L 116 117 C 134 121, 146 134, 145 154 Z"
+              fill="url(#marbleLight)"
+              stroke="#7e705c"
+              stroke-width="0.85"
+              stroke-linejoin="round"
+            />
+            <!-- Deep toga drape fold -->
+            <path
+              d="M 74 119 C 82 132, 95 144, 118 154 L 145 154 C 146 137, 136 124, 118 118 Z"
+              fill="url(#marbleShade)"
+              opacity="0.75"
+            />
+            <!-- Sculpted drapery lines -->
+            <path d="M 67 128 Q 84 142 104 154" fill="none" stroke="#857763" stroke-width="1.1" stroke-linecap="round" opacity="0.75" />
+            <path d="M 78 121 Q 96 136 116 151" fill="none" stroke="#857763" stroke-width="1.05" stroke-linecap="round" opacity="0.65" />
+            <path d="M 122 121 Q 112 134 102 145" fill="none" stroke="#857763" stroke-width="0.9" stroke-linecap="round" opacity="0.55" />
+            <path d="M 88 116 Q 100 125 112 116" fill="none" stroke="#7e705c" stroke-width="0.9" />
           </g>
+
+          <!-- Neck -->
+          <path
+            d="M 89 96 L 87 119 Q 100 124 113 119 L 111 96 Z"
+            fill="url(#marbleShade)"
+            stroke="#7e705c"
+            stroke-width="0.7"
+          />
+
+          <!-- Philosopher Head (3/4 classical profile facing slightly left) -->
+          <g>
+            <!-- Cranium & face silhouette -->
+            <path
+              d="M 78 68 C 77 52, 87 40, 102 40 C 117 40, 126 51, 125 68 C 125 78, 121 88, 114 95 C 107 102, 95 103, 88 97 C 82 91, 79 81, 78 68 Z"
+              fill="url(#marbleLight)"
+              stroke="#7e705c"
+              stroke-width="0.85"
+            />
+
+            <!-- Brow & classical nose bridge -->
+            <path
+              d="M 81 65 Q 84 62 89 63 L 85 77 Q 87 79 90 79"
+              fill="none"
+              stroke="#736552"
+              stroke-width="1.15"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <!-- Eye socket shadow & subtle eye -->
+            <path d="M 89 66 Q 94 64 98 66" fill="none" stroke="#736552" stroke-width="1.25" stroke-linecap="round" />
+            <ellipse cx="93.5" cy="68.5" rx="2.6" ry="1.3" fill="#8b7d69" opacity="0.65" />
+            <path d="M 81 66 Q 82.5 67.5 84 66" fill="none" stroke="#8b7d69" stroke-width="0.9" stroke-linecap="round" />
+
+            <!-- Cheekbone & temple shading -->
+            <path
+              d="M 103 65 C 110 68, 113 78, 109 88 C 116 84, 121 76, 121 66 Z"
+              fill="url(#marbleShade)"
+              opacity="0.55"
+            />
+
+            <!-- Classical Curly Hair -->
+            <path
+              d="M 79 60 C 76 50, 82 37, 96 35 C 109 33, 123 41, 127 54 C 129 63, 126 73, 121 79 C 119 72, 118 65, 114 60 C 109 55, 102 52, 93 52 C 86 52, 82 55, 79 60 Z"
+              fill="url(#marbleShade)"
+              stroke="#756653"
+              stroke-width="0.85"
+              stroke-linejoin="round"
+            />
+            <!-- Hair curl details -->
+            <g fill="none" stroke="#756653" stroke-width="0.95" stroke-linecap="round" opacity="0.8">
+              <path d="M 87 43 Q 93 39 99 44" />
+              <path d="M 98 40 Q 106 37 112 43" />
+              <path d="M 110 45 Q 118 46 121 53" />
+              <path d="M 83 50 Q 89 47 95 50" />
+              <path d="M 101 48 Q 109 47 115 53" />
+              <path d="M 117 56 Q 124 60 123 68" />
+            </g>
+
+            <!-- Ear -->
+            <path
+              d="M 114 67 C 118 66, 120 71, 118 76 C 116 79, 113 78, 113 75"
+              fill="url(#marbleLight)"
+              stroke="#756653"
+              stroke-width="0.85"
+            />
+
+            <!-- Classical Philosopher Beard & Mustache -->
+            <path
+              d="M 85 83 C 85 80, 91 79, 96 81 C 101 83, 106 81, 111 77 C 114 84, 112 96, 105 103 C 99 109, 90 109, 86 102 C 83 97, 83 89, 85 83 Z"
+              fill="url(#marbleShade)"
+              stroke="#756653"
+              stroke-width="0.85"
+              stroke-linejoin="round"
+            />
+            <!-- Mustache & beard locks -->
+            <path d="M 86 83 Q 92 81 97 84" fill="none" stroke="#6c5e4b" stroke-width="1" stroke-linecap="round" />
+            <path d="M 88 89 Q 90 98 94 104" fill="none" stroke="#756653" stroke-width="0.9" stroke-linecap="round" />
+            <path d="M 95 88 Q 97 98 100 105" fill="none" stroke="#756653" stroke-width="0.9" stroke-linecap="round" />
+            <path d="M 103 86 Q 104 95 103 102" fill="none" stroke="#756653" stroke-width="0.9" stroke-linecap="round" />
+          </g>
+
+          <!-- Subtle accent dot / star above -->
+          <circle cx="100" cy="22" r="1.8" fill="#7c2d12" opacity="0.7" />
         </svg>
       </div>
     </div>

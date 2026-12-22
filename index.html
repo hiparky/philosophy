@@ -9,6 +9,14 @@
 <body>
   <header class="site-header">
     <div class="header-inner">
+      <div class="hero-frame hero-photo-frame">
+        <img
+          src="sam-hiking.png"
+          alt="몽블랑 설산과 구름바다를 바라보는 뒷모습"
+          class="hero-photo-img"
+        />
+      </div>
+
       <div class="title-group">
         <p class="eyebrow">WESTERN PHILOSOPHY • TIMELINE</p>
         <h1>SAM의 서양철학사 아카이브</h1>
@@ -16,6 +24,147 @@
           기원전 6세기 밀레토스 학파부터 현대 철학까지,<br />
           연대순으로 정리한 사상가 아카이브
         </p>
+      </div>
+
+      <div class="hero-frame hero-map-frame" aria-hidden="true">
+        <svg
+          class="hero-map-svg"
+          viewBox="0 0 200 200"
+          xmlns="http://www.w3.org/2000/svg"
+          role="img"
+        >
+          <defs>
+            <radialGradient id="parchmentBg" cx="48%" cy="46%" r="65%">
+              <stop offset="0%" stop-color="#fbf5e8" />
+              <stop offset="65%" stop-color="#efe2ca" />
+              <stop offset="100%" stop-color="#dfcba8" />
+            </radialGradient>
+            <linearGradient id="goldLeaf" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#d4a24c" />
+              <stop offset="50%" stop-color="#a87424" />
+              <stop offset="100%" stop-color="#7c5218" />
+            </linearGradient>
+            <clipPath id="mapInnerClip">
+              <rect x="12" y="12" width="176" height="176" rx="10" />
+            </clipPath>
+          </defs>
+
+          <!-- Parchment background -->
+          <rect x="0" y="0" width="200" height="200" fill="url(#parchmentBg)" />
+
+          <!-- Outer & inner antique cartographic border -->
+          <rect x="8" y="8" width="184" height="184" rx="12" fill="none" stroke="#8a683c" stroke-width="1.2" opacity="0.7" />
+          <rect x="12" y="12" width="176" height="176" rx="10" fill="none" stroke="#6d4c2a" stroke-width="0.9" opacity="0.85" />
+
+          <!-- Map interior -->
+          <g clip-path="url(#mapInnerClip)">
+            <!-- Rhumb lines radiating from compass center (142, 142) -->
+            <g stroke="#b88b4a" stroke-width="0.45" opacity="0.35">
+              <line x1="142" y1="142" x2="12" y2="12" />
+              <line x1="142" y1="142" x2="100" y2="12" />
+              <line x1="142" y1="142" x2="188" y2="48" />
+              <line x1="142" y1="142" x2="12" y2="92" />
+              <line x1="142" y1="142" x2="12" y2="168" />
+              <line x1="142" y1="142" x2="72" y2="188" />
+              <line x1="142" y1="142" x2="188" y2="142" />
+              <line x1="142" y1="142" x2="142" y2="12" />
+            </g>
+
+            <!-- Latitude & Longitude Graticule -->
+            <g fill="none" stroke="#8d6a3f" stroke-width="0.55" opacity="0.45">
+              <!-- Parallels -->
+              <path d="M 12 44 Q 100 36 188 44" />
+              <path d="M 12 72 Q 100 66 188 72" stroke-dasharray="3 2.5" />
+              <path d="M 12 100 L 188 100" stroke-width="0.7" opacity="0.65" />
+              <path d="M 12 128 Q 100 134 188 128" stroke-dasharray="3 2.5" />
+              <path d="M 12 156 Q 100 164 188 156" />
+              <!-- Meridians -->
+              <path d="M 42 12 Q 24 100 42 188" />
+              <path d="M 71 12 Q 58 100 71 188" />
+              <line x1="100" y1="12" x2="100" y2="188" stroke-width="0.65" />
+              <path d="M 129 12 Q 142 100 129 188" />
+              <path d="M 158 12 Q 176 100 158 188" />
+            </g>
+
+            <!-- Classical World Continents (Sepia & Gold Line Art) -->
+            <g fill="#c89d5c" fill-opacity="0.16" stroke="#6d4b27" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round">
+              <!-- Europe & Mediterranean -->
+              <path d="M 68 58 L 76 50 L 88 47 L 96 52 L 104 49 L 109 56 L 102 64 L 94 65 L 89 72 L 82 70 L 76 76 L 68 72 Z" />
+              <!-- British Isles -->
+              <path d="M 63 51 L 67 48 L 69 54 L 64 56 Z" />
+              <!-- Africa -->
+              <path d="M 69 82 L 83 80 L 96 84 L 106 87 L 114 98 L 110 112 L 102 128 L 94 142 L 86 138 L 82 118 L 74 108 L 65 98 Z" />
+              <!-- Asia & Middle East -->
+              <path d="M 106 52 L 122 44 L 146 42 L 166 50 L 174 62 L 164 74 L 154 84 L 144 96 L 136 90 L 128 98 L 120 88 L 112 82 L 108 70 Z" />
+              <!-- Maritime SE Asia / Islands -->
+              <path d="M 150 104 L 158 102 L 162 108 L 154 111 Z" />
+              <path d="M 164 114 L 174 112 L 176 119 L 166 120 Z" />
+              <!-- Americas (Western Hemisphere) -->
+              <path d="M 24 46 L 38 42 L 48 52 L 46 66 L 38 78 L 32 84 L 26 76 L 22 60 Z" />
+              <path d="M 35 90 L 48 92 L 56 106 L 52 124 L 44 142 L 38 148 L 34 128 L 32 106 Z" />
+            </g>
+
+            <!-- Fine coastal hatching / antique detail -->
+            <g fill="none" stroke="#8a6538" stroke-width="0.6" opacity="0.55">
+              <circle cx="88" cy="70" r="1.4" fill="#8a6538" />
+              <circle cx="96" cy="72" r="1.1" fill="#8a6538" />
+              <path d="M 116 62 Q 128 58 140 64" />
+              <path d="M 80 102 Q 90 98 98 106" />
+            </g>
+          </g>
+
+          <!-- Cartographic degree ticks along inner frame -->
+          <g stroke="#7c5830" stroke-width="0.7" opacity="0.6">
+            <line x1="56" y1="8" x2="56" y2="12" />
+            <line x1="100" y1="8" x2="100" y2="12" />
+            <line x1="144" y1="8" x2="144" y2="12" />
+            <line x1="56" y1="188" x2="56" y2="192" />
+            <line x1="100" y1="188" x2="100" y2="192" />
+            <line x1="144" y1="188" x2="144" y2="192" />
+            <line x1="8" y1="56" x2="12" y2="56" />
+            <line x1="8" y1="100" x2="12" y2="100" />
+            <line x1="8" y1="144" x2="12" y2="144" />
+            <line x1="188" y1="56" x2="192" y2="56" />
+            <line x1="188" y1="100" x2="192" y2="100" />
+            <line x1="188" y1="144" x2="192" y2="144" />
+          </g>
+
+          <!-- Ornate Compass Rose (Lower Right) -->
+          <g transform="translate(144, 144)">
+            <circle cx="0" cy="0" r="24" fill="#f6ebd6" fill-opacity="0.88" stroke="#8d6534" stroke-width="0.9" />
+            <circle cx="0" cy="0" r="20.5" fill="none" stroke="#b8883b" stroke-width="0.6" stroke-dasharray="1.5 1.8" />
+            <circle cx="0" cy="0" r="14" fill="none" stroke="#8d6534" stroke-width="0.55" opacity="0.7" />
+
+            <!-- Secondary 45° points -->
+            <polygon points="0,-16 3,-3 0,0 -3,-3" transform="rotate(45)" fill="#c99b49" stroke="#6c4923" stroke-width="0.5" />
+            <polygon points="0,-16 3,-3 0,0 -3,-3" transform="rotate(135)" fill="#c99b49" stroke="#6c4923" stroke-width="0.5" />
+            <polygon points="0,-16 3,-3 0,0 -3,-3" transform="rotate(225)" fill="#c99b49" stroke="#6c4923" stroke-width="0.5" />
+            <polygon points="0,-16 3,-3 0,0 -3,-3" transform="rotate(315)" fill="#c99b49" stroke="#6c4923" stroke-width="0.5" />
+
+            <!-- Primary cardinal points (North highlighted) -->
+            <!-- North -->
+            <polygon points="0,-22 4.2,-4.2 0,0" fill="url(#goldLeaf)" stroke="#5b3b18" stroke-width="0.5" />
+            <polygon points="0,-22 -4.2,-4.2 0,0" fill="#7c2d12" stroke="#5b3b18" stroke-width="0.5" />
+            <!-- East -->
+            <polygon points="22,0 4.2,4.2 0,0" fill="#b8883b" stroke="#5b3b18" stroke-width="0.5" />
+            <polygon points="22,0 4.2,-4.2 0,0" fill="#f3e2be" stroke="#5b3b18" stroke-width="0.5" />
+            <!-- South -->
+            <polygon points="0,22 -4.2,4.2 0,0" fill="#b8883b" stroke="#5b3b18" stroke-width="0.5" />
+            <polygon points="0,22 4.2,4.2 0,0" fill="#f3e2be" stroke="#5b3b18" stroke-width="0.5" />
+            <!-- West -->
+            <polygon points="-22,0 -4.2,-4.2 0,0" fill="#b8883b" stroke="#5b3b18" stroke-width="0.5" />
+            <polygon points="-22,0 -4.2,4.2 0,0" fill="#f3e2be" stroke="#5b3b18" stroke-width="0.5" />
+
+            <!-- Center jewel -->
+            <circle cx="0" cy="0" r="2.6" fill="#d4a24c" stroke="#5b3b18" stroke-width="0.7" />
+
+            <!-- Cardinal initials -->
+            <text x="0" y="-25.5" text-anchor="middle" font-family="Georgia, serif" font-size="6.5" font-weight="bold" fill="#7c2d12">N</text>
+            <text x="27.5" y="2.2" text-anchor="middle" font-family="Georgia, serif" font-size="5.5" font-weight="bold" fill="#6c4923">E</text>
+            <text x="0" y="30" text-anchor="middle" font-family="Georgia, serif" font-size="5.5" font-weight="bold" fill="#6c4923">S</text>
+            <text x="-27.5" y="2.2" text-anchor="middle" font-family="Georgia, serif" font-size="5.5" font-weight="bold" fill="#6c4923">W</text>
+          </g>
+        </svg>
       </div>
     </div>
 

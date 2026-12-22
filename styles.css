@@ -73,19 +73,11 @@ body {
   box-shadow: 0 8px 22px rgba(28, 25, 23, 0.12);
 }
 
-.hero-map-frame {
-  overflow: visible;
-}
-
-.hero-photo-img {
-  position: absolute;
-  left: 0;
-  top: -18%;
-  height: 142%;
-  width: auto;
-  max-width: none;
-  display: block;
-  transform-origin: 26% 46%;
+.hero-photo-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-origin: 28% 46%;
   animation: kenBurnsMontBlanc 14s ease-in-out infinite;
   will-change: transform;
 }
@@ -96,15 +88,91 @@ body {
     transform: scale(1) translate3d(0%, 0%, 0);
   }
   50% {
-    transform: scale(1.16) translate3d(-1.6%, -1.8%, 0);
+    transform: scale(1.1) translate3d(-1.2%, -1.4%, 0);
   }
 }
 
-.hero-sculpture-svg {
+.hero-photo-img {
+  position: absolute;
+  left: 0;
+  top: -18%;
+  height: 142%;
+  width: auto;
+  max-width: none;
+  display: block;
+}
+
+.hero-photo-bg {
+  z-index: 1;
+}
+
+.hero-clouds-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+.cloud-track {
+  will-change: transform;
+}
+
+.cloud-track-slow {
+  animation: driftCloudsRight 16s linear infinite;
+}
+
+.cloud-track-fast {
+  animation: driftCloudsRight 10.5s linear infinite;
+}
+
+@keyframes driftCloudsRight {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(200px);
+  }
+}
+
+.hero-photo-hiker {
+  z-index: 3;
+  clip-path: polygon(
+    13% 62%,
+    21% 56%,
+    23% 49%,
+    34% 46%,
+    35% 56%,
+    44% 66%,
+    44% 74%,
+    35% 78%,
+    35% 92%,
+    17% 92%,
+    13% 76%
+  );
+  transform-origin: 27% 85%;
+  animation: hikerLiftMotion 5.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes hikerLiftMotion {
+  0%,
+  100% {
+    transform: rotate(0deg) translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: rotate(2.2deg) translate3d(1.5px, -3.5px, 0) scale(1.025);
+  }
+}
+
+.hero-bust-img {
   width: 100%;
   height: 100%;
   display: block;
-  filter: drop-shadow(0 6px 14px rgba(45, 30, 15, 0.1));
+  object-fit: cover;
+  object-position: center 18%;
 }
 
 .title-group {

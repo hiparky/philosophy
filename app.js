@@ -7,8 +7,6 @@
   const printBtn = document.getElementById("print-btn");
   const emptyState = document.getElementById("empty-state");
   const resetFiltersBtn = document.getElementById("reset-filters-btn");
-  const totalCountEl = document.getElementById("total-count");
-  const visibleCountEl = document.getElementById("visible-count");
 
   let activeEra = "all";
   let searchQuery = "";
@@ -21,8 +19,6 @@
       ...philosopher,
       chronologicalIndex: idx + 1
     }));
-
-  totalCountEl.textContent = String(sortedMaster.length);
 
   function escapeHtml(str) {
     return String(str)
@@ -61,8 +57,6 @@
     if (!sortAsc) {
       list = [...list].reverse();
     }
-
-    visibleCountEl.textContent = String(list.length);
 
     if (list.length === 0) {
       cardsContainer.innerHTML = "";
@@ -144,7 +138,7 @@
               </div>
 
               <div class="card-back-section">
-                <span class="back-label">핵심 사상</span>
+                <span class="back-label">SAM의 노트</span>
                 <p class="card-summary">${escapeHtml(p.summary)}</p>
               </div>
 

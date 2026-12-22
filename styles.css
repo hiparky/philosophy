@@ -243,6 +243,28 @@ body {
 }
 
 .philosopher-card {
+  perspective: 1200px;
+  cursor: pointer;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  outline: none;
+}
+
+.card-inner {
+  display: grid;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.philosopher-card.is-flipped .card-inner {
+  transform: rotateY(180deg);
+}
+
+.card-face {
+  grid-area: 1 / 1;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -251,14 +273,83 @@ body {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
-  transition: transform 0.16s ease, box-shadow 0.16s ease;
-  break-inside: avoid;
-  page-break-inside: avoid;
+  transition: box-shadow 0.18s ease, border-color 0.18s ease;
 }
 
-.philosopher-card:hover {
-  transform: translateY(-2px);
+.philosopher-card:hover .card-face {
   box-shadow: var(--shadow-md);
+}
+
+.philosopher-card:focus-visible .card-face {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.card-front {
+  transform: rotateY(0deg);
+}
+
+.card-back {
+  transform: rotateY(180deg);
+  background: linear-gradient(160deg, #fffdf9 0%, #faf5eb 100%);
+  border-color: #dfd6c7;
+}
+
+.card-back-title {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px dashed var(--border);
+}
+
+.card-back-title strong {
+  font-size: 1.12rem;
+  font-weight: 800;
+}
+
+.card-back-en {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.card-back-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.back-label {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+
+.card-back-quote-wrap {
+  margin-top: auto;
+}
+
+.flip-hint {
+  margin-top: auto;
+  padding-top: 0.5rem;
+  border-top: 1px dashed var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.flip-hint-back {
+  margin-top: 0.25rem;
+}
+
+.flip-icon {
+  font-size: 0.9rem;
+  color: var(--accent);
 }
 
 .card-top {
@@ -402,10 +493,37 @@ body {
     gap: 0.8cm 0.6cm;
   }
   .philosopher-card {
-    box-shadow: none;
+    perspective: none;
     border: 1px solid #d6d3d1;
+    border-radius: var(--radius);
+    background: #ffffff;
     break-inside: avoid;
     page-break-inside: avoid;
+  }
+  .card-inner {
+    display: block;
+    transform: none !important;
+  }
+  .card-face {
+    -webkit-backface-visibility: visible;
+    backface-visibility: visible;
+    transform: none !important;
+    box-shadow: none;
+    border: none;
+    background: #ffffff;
+  }
+  .card-front {
+    padding-bottom: 0.75rem;
+  }
+  .card-back {
+    padding-top: 0.75rem;
+    border-top: 1px dashed #d6d3d1;
+    border-radius: 0 0 var(--radius) var(--radius);
+  }
+  .card-back .card-top,
+  .card-back .card-back-title,
+  .flip-hint {
+    display: none;
   }
   .era-divider {
     break-after: avoid;

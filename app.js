@@ -92,40 +92,100 @@
         .join("");
 
       fragments.push(`
-        <article class="philosopher-card" data-era="${escapeHtml(p.era)}">
-          <div class="card-top">
-            <span class="card-order">NO. ${String(p.chronologicalIndex).padStart(2, "0")}</span>
-            <span class="era-badge ${escapeHtml(eraInfo.badgeClass)}">${escapeHtml(eraInfo.label)}</span>
+        <article
+          class="philosopher-card"
+          data-era="${escapeHtml(p.era)}"
+          tabindex="0"
+          role="button"
+          aria-pressed="false"
+          aria-label="${escapeHtml(p.name)} 카드 뒤집기"
+        >
+          <div class="card-inner">
+            <div class="card-face card-front">
+              <div class="card-top">
+                <span class="card-order">NO. ${String(p.chronologicalIndex).padStart(2, "0")}</span>
+                <span class="era-badge ${escapeHtml(eraInfo.badgeClass)}">${escapeHtml(eraInfo.label)}</span>
+              </div>
+
+              <header class="card-header">
+                <h3>
+                  ${escapeHtml(p.name)}
+                  <span class="name-en">${escapeHtml(p.nameEn)}</span>
+                </h3>
+              </header>
+
+              <div class="meta-row">
+                <span class="meta-item"><strong>생몰:</strong> ${escapeHtml(p.dates)}</span>
+                <span class="meta-item"><strong>지역:</strong> ${escapeHtml(p.region)}</span>
+                <span class="meta-item"><strong>사조:</strong> ${escapeHtml(p.school)}</span>
+              </div>
+
+              <div class="keywords">${keywordsHtml}</div>
+
+              <div class="card-works">
+                <strong>주요 저서:</strong> ${escapeHtml(p.works)}
+              </div>
+
+              <div class="flip-hint">
+                <span>클릭하여 핵심 사상 · 명언 보기</span>
+                <span class="flip-icon" aria-hidden="true">↻</span>
+              </div>
+            </div>
+
+            <div class="card-face card-back">
+              <div class="card-top">
+                <span class="card-order">NO. ${String(p.chronologicalIndex).padStart(2, "0")}</span>
+                <span class="era-badge ${escapeHtml(eraInfo.badgeClass)}">${escapeHtml(eraInfo.label)}</span>
+              </div>
+
+              <div class="card-back-title">
+                <strong>${escapeHtml(p.name)}</strong>
+                <span class="card-back-en">${escapeHtml(p.nameEn)}</span>
+              </div>
+
+              <div class="card-back-section">
+                <span class="back-label">핵심 사상</span>
+                <p class="card-summary">${escapeHtml(p.summary)}</p>
+              </div>
+
+              <div class="card-back-section card-back-quote-wrap">
+                <span class="back-label">대표 명언</span>
+                <blockquote class="card-quote">“${escapeHtml(p.quote)}”</blockquote>
+              </div>
+
+              <div class="flip-hint flip-hint-back">
+                <span>클릭하여 앞면으로</span>
+                <span class="flip-icon" aria-hidden="true">↺</span>
+              </div>
+            </div>
           </div>
-
-          <header class="card-header">
-            <h3>
-              ${escapeHtml(p.name)}
-              <span class="name-en">${escapeHtml(p.nameEn)}</span>
-            </h3>
-          </header>
-
-          <div class="meta-row">
-            <span class="meta-item"><strong>생몰:</strong> ${escapeHtml(p.dates)}</span>
-            <span class="meta-item"><strong>지역:</strong> ${escapeHtml(p.region)}</span>
-            <span class="meta-item"><strong>사조:</strong> ${escapeHtml(p.school)}</span>
-          </div>
-
-          <div class="keywords">${keywordsHtml}</div>
-
-          <p class="card-summary">${escapeHtml(p.summary)}</p>
-
-          <div class="card-works">
-            <strong>주요 저서:</strong> ${escapeHtml(p.works)}
-          </div>
-
-          <blockquote class="card-quote">“${escapeHtml(p.quote)}”</blockquote>
         </article>
       `);
     }
 
     cardsContainer.innerHTML = fragments.join("");
   }
+
+  function toggleCardFlip(card) {
+    const isFlipped = card.classList.toggle("is-flipped");
+    card.setAttribute("aria-pressed", String(isFlipped));
+  }
+
+  cardsContainer.addEventListener("click", (e) => {
+    const selection = window.getSelection();
+    if (selection && selection.toString().length > 0) return;
+    const card = e.target.closest(".philosopher-card");
+    if (!card) return;
+    toggleCardFlip(card);
+  });
+
+  cardsContainer.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    const card = e.target.closest(".philosopher-card");
+    if (!card) return;
+    e.preventDefault();
+    toggleCardFlip(card);
+  });
 
   eraFilters.addEventListener("click", (e) => {
     const btn = e.target.closest(".era-btn");
